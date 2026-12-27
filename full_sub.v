@@ -1,19 +1,6 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// Create Date: 09/20/2026 10:46:28 AM
-// Module Name: full_sub
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
 
-
+//One bit subtractor module.
 module one_bit_sub (
     input a, b,
     input bin,
@@ -21,14 +8,13 @@ module one_bit_sub (
     output bout
     );
     
-    
     assign diff = a ^ b ^ bin; 
     //assign bout = (~a & bin) | (~a & b) | (b & bin);
     assign bout = (~a & b) | (~(a^ b) & bin);
     
 endmodule
 
-
+//full subtractor module.
 module full_sub (
     input wire[3:0] A, B,
     input wire bin,
@@ -37,7 +23,8 @@ module full_sub (
     );
     
     wire bout1, bout2, bout3;
-    
+
+    //calling on one bit subtractors and wiring them together for full subtractor.
     one_bit_sub fs0(.a(A[0]), .b(B[0]), .bin(bin), .diff(diff[0]), .bout(bout1));
     one_bit_sub fs1(.a(A[1]), .b(B[1]), .bin(bout1), .diff(diff[1]), .bout(bout2));
     one_bit_sub fs2(.a(A[2]), .b(B[2]), .bin(bout2), .diff(diff[2]), .bout(bout3)); 
